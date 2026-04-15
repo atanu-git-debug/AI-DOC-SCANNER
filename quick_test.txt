@@ -1,0 +1,19 @@
+Since you've uploaded the exact same Winston & Strawn fax cover sheet in five different file formats (JPEG, JPG, TIFF, BMP, and GIF), I assume you're testing how well your document processing pipeline handles various image encodings! 
+
+The FUNSD (Form Understanding in Noisy Scanned Documents) dataset is specifically designed to test spatial layout analysis, entity linking, and extracting key-value pairs from complex, structured forms. 
+
+Here are a few excellent questions you can ask your RAG/QA bot to test its FUNSD-style form understanding capabilities on these images:
+
+### Key-Value Extraction (Standard FUNSD Task)
+* **"What is the Date and who is this fax From?"** * *Why to ask it:* This tests if your bot can spatially link the "DATE:" key to the "10/13/99" value, and the "FROM:" key to the "Kevin Narko" value.
+* **"What is the listed Chargeback number?"**
+    * *Why to ask it:* This tests if it finds the isolated box on the right side of the page and correctly extracts "4162/158".
+
+### Table & Entity Linking
+* **"What is John Mulderig's fax number and phone number?"** * *Why to ask it:* This tests if your engine can successfully navigate the rows and columns of a table structure to associate "917-663-5796" and "917-663-3056" with the correct recipient.
+* **"List all the recipients and their corresponding companies."** * *Why to ask it:* This tests multi-row extraction, ensuring it can grab both John Mulderig and Gregory Little, and link them both to Philip Morris.
+
+### Spatial Comprehension
+* **"What phone number should be called if not all pages are received?"** * *Why to ask it:* This forces the bot to locate a specific instructional text block near the middle/bottom of the page and extract the embedded number "312-558-5948".
+
+Are you planning to test your bot's OCR accuracy with these different image formats, or are you primarily focused on testing its layout understanding right now?

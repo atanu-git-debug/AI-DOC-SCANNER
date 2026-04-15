@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentRAG AI Assistant</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; height: 100vh; margin: 0; background-color: #f4f7f6; }
+        .sidebar { width: 300px; background: #2c3e50; color: white; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .chat-container { flex: 1; display: flex; flex-direction: column; padding: 20px; }
+        .messages { flex: 1; overflow-y: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 15px; }
+        .input-area { display: flex; gap: 10px; margin-top: 20px; }
+        input[type="text"] { flex: 1; padding: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+        button { padding: 15px 20px; background: #3498db; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #2980b9; }
+        .message { padding: 15px; border-radius: 8px; max-width: 80%; line-height: 1.5; }
+        .user-msg { background: #3498db; color: white; align-self: flex-end; }
+        .ai-msg { background: #ecf0f1; color: #333; align-self: flex-start; }
+        .source-img { max-width: 300px; margin-top: 10px; border-radius: 8px; border: 2px solid #bdc3c7; display: block; }
+        .source-tag { font-size: 0.8em; color: #7f8c8d; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>StudentRAG Engine</h2>
+        <hr>
+        <h3>Identity Profile</h3>
+        <input type="text" id="userName" placeholder="Your Name" value="Dibyendu Mukherjee">
+        <input type="text" id="userRole" placeholder="Role" value="Student / Developer">
+        
+        <hr>
+        <h3>Upload Document</h3>
+        <input type="file" id="fileInput">
+        <button onclick="uploadDocument()">Upload to Brain</button>
+        <p id="uploadStatus" style="font-size: 12px; color: #1abc9c;"></p>
+    </div>
+
+    <div class="chat-container">
+        <div class="messages" id="chatBox">
+            <div class="message ai-msg">Hello! I am your local AI brain. What would you like to find in your documents?</div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="chatInput" placeholder="Ask a question... (e.g., 'Where are my AI notes?')">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "http://127.0.0.1:8000";
+
+        // --- UPLOAD LOGIC ---
+        async function uploadDocument() {
+            const fileInput = document.getElementById('fileInput');
+            const status = document.getElementById('uploadStatus');
+            
+            if (fileInput.files.length === 0) return alert("Please select a file first.");
+            
+            status.innerText = "Uploading to pipeline...";
+
+            // Construct the dynamic identity profile
+            const profile = {
+                name: document.getElementById('userName').value,
+                role: document.getElementById('userRole').value
+            };
+
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+            formData.append("user_profile_json", JSON.stringify(profile));
+
+            try {
+                const response = await fetch(`${API_URL}/upload/`, { method: "POST", body: formData });
+                const data = await response.json();
+                status.innerText = data.message;
+            } catch (error) {
+                status.innerText = "Upload failed. Is the API running?";
+            }
+        }
+
+        // --- CHAT LOGIC ---
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const chatBox = document.getElementById('chatBox');
+            const query = input.value.trim();
+            if (!query) return;
+
+            // 1. Add User message to UI
+            chatBox.innerHTML += `<div class="message user-msg">${query}</div>`;
+            input.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // 2. Add temporary "Thinking" message
+            const loadingId = "loading-" + Date.now();
+            chatBox.innerHTML += `<div id="${loadingId}" class="message ai-msg">Thinking... (Searching Vector DB)</div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+                // 3. Call the FastAPI Backend
+                const response = await fetch(`${API_URL}/chat/`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ question: query }) // MUST match the Pydantic model
+                });
+                
+                const data = await response.json();
+                
+                // 4. Remove "Thinking" message
+                document.getElementById(loadingId).remove();
+
+                // 5. Build the AI Response block
+                let aiResponseHTML = `<div class="message ai-msg">`;
+                aiResponseHTML += `<p>${data.answer}</p>`; // The text from Phi-3
+
+                // 6. RENDER IMAGES IF SOURCES EXIST!
+                if (data.sources && data.sources.length > 0) {
+                    aiResponseHTML += `<hr><p style="font-size: 0.9em; font-weight: bold;">Retrieved Documents:</p>`;
+                    data.sources.forEach(source => {
+                        // Extract the actual filename from the doc_id (e.g., doc_0_result.jpeg -> result.jpeg)
+                        // This handles the naming convention we setup in build_db.py
+                        const splitName = source.split("_");
+                        const originalFileName = splitName.slice(2).join("_"); 
+                        
+                        // Check if it's an image to render, otherwise just show the name
+                        if (originalFileName.match(/\.(jpeg|jpg|png|gif)$/i)) {
+                            // Point directly to the static mounted folder in FastAPI
+                            const imgUrl = `${API_URL}/documents/${originalFileName}`;
+                            aiResponseHTML += `<img src="${imgUrl}" class="source-img" onerror="this.style.display='none'">`;
+                            aiResponseHTML += `<div class="source-tag">${originalFileName}</div>`;
+                        } else {
+                            aiResponseHTML += `<div class="source-tag">📄 ${originalFileName}</div>`;
+                        }
+                    });
+                }
+                
+                aiResponseHTML += `</div>`;
+                chatBox.innerHTML += aiResponseHTML;
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+            } catch (error) {
+                document.getElementById(loadingId).remove();
+                chatBox.innerHTML += `<div class="message ai-msg" style="color: red;">Error connecting to backend.</div>`;
+            }
+        }
+
+        // Allow pressing Enter to send message
+        document.getElementById("chatInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") sendMessage();
+        });
+    </script>
+</body>
+</html>
