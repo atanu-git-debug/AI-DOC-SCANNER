@@ -1,0 +1,14 @@
+2026-04-15 01:52:40,833 | [INFO] | pipeline.py:24 | Initializing Pipeline components...
+2026-04-15 01:52:41,293 | [INFO] | build_db.py:14 | [Worker] Extracting: document pdf.pdf
+2026-04-15 01:52:41,294 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\document pdf.pdf ---
+2026-04-15 01:52:41,294 | [INFO] | build_db.py:14 | [Worker] Extracting: mergesort.c
+2026-04-15 01:52:41,294 | [INFO] | build_db.py:14 | [Worker] Extracting: quick_test.py
+2026-04-15 01:52:41,294 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\mergesort.c ---
+2026-04-15 01:52:41,295 | [INFO] | build_db.py:14 | [Worker] Extracting: result.jpeg
+2026-04-15 01:52:41,295 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\quick_test.py ---
+2026-04-15 01:52:41,295 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\result.jpeg ---
+2026-04-15 01:52:41,296 | [INFO] | build_db.py:14 | [Worker] Extracting: WhatsApp Image 2026-04-14 at 11.00.44 (1).jpeg
+2026-04-15 01:52:41,297 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\WhatsApp Image 2026-04-14 at 11.00.44 (1).jpeg ---
+2026-04-15 01:52:41,297 | [INFO] | build_db.py:14 | [Worker] Extracting: WhatsApp Image 2026-04-14 at 11.00.44.jpeg
+2026-04-15 01:52:41,297 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\WhatsApp Image 2026-04-14 at 11.00.44.jpeg ---
+2026-04-15 01:55:24,332 | [INFO] | pipeline.py:126 | Identity Document Detected (government_id). Injecting Dynamic Profile...

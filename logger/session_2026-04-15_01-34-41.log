@@ -1,0 +1,98 @@
+2026-04-15 01:34:41,151 | [INFO] | pipeline.py:24 | Initializing Pipeline components...
+2026-04-15 01:34:41,686 | [INFO] | build_db.py:13 | [Worker] Extracting: document pdf.pdf
+2026-04-15 01:34:41,686 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\document pdf.pdf ---
+2026-04-15 01:34:41,686 | [INFO] | build_db.py:13 | [Worker] Extracting: mergesort.c
+2026-04-15 01:34:41,687 | [INFO] | build_db.py:13 | [Worker] Extracting: mergesort.exe
+2026-04-15 01:34:41,687 | [INFO] | build_db.py:13 | [Worker] Extracting: quick_test.py
+2026-04-15 01:34:41,687 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\mergesort.c ---
+2026-04-15 01:34:41,687 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\mergesort.exe ---
+2026-04-15 01:34:41,688 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\quick_test.py ---
+2026-04-15 01:34:41,688 | [ERROR] | build_db.py:20 | [Worker] Failed to process student_documents\mergesort.exe. Reason: Unsupported file type: .exe
+Traceback (most recent call last):
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\build_db.py", line 14, in extract_single_file
+    extracted_data = pipeline.process_file(file_path, doc_id,frontend_profile=frontend_profile, save_to_db=False)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\pipeline.py", line 97, in process_file
+    processed_doc = self.ingestor.load(file_path)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\ingestion.py", line 16, in load
+    raise ValueError(f"Unsupported file type: {ext}")
+ValueError: Unsupported file type: .exe
+2026-04-15 01:34:41,689 | [ERROR] | build_db.py:20 | [Worker] Failed to process student_documents\mergesort.c. Reason: ExtractedData.__init__() missing 1 required positional argument: 'sub_classification'
+Traceback (most recent call last):
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\build_db.py", line 14, in extract_single_file
+    extracted_data = pipeline.process_file(file_path, doc_id,frontend_profile=frontend_profile, save_to_db=False)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\pipeline.py", line 100, in process_file
+    extracted_data = self.extractor.process(processed_doc)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\extractor.py", line 19, in process
+    return ExtractedData(
+           ^^^^^^^^^^^^^^
+TypeError: ExtractedData.__init__() missing 1 required positional argument: 'sub_classification'
+2026-04-15 01:34:41,689 | [ERROR] | build_db.py:20 | [Worker] Failed to process student_documents\quick_test.py. Reason: ExtractedData.__init__() missing 1 required positional argument: 'sub_classification'
+Traceback (most recent call last):
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\build_db.py", line 14, in extract_single_file
+    extracted_data = pipeline.process_file(file_path, doc_id,frontend_profile=frontend_profile, save_to_db=False)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\pipeline.py", line 100, in process_file
+    extracted_data = self.extractor.process(processed_doc)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\extractor.py", line 19, in process
+    return ExtractedData(
+           ^^^^^^^^^^^^^^
+TypeError: ExtractedData.__init__() missing 1 required positional argument: 'sub_classification'
+2026-04-15 01:34:41,690 | [INFO] | build_db.py:13 | [Worker] Extracting: result.jpeg
+2026-04-15 01:34:41,691 | [INFO] | build_db.py:13 | [Worker] Extracting: WhatsApp Image 2026-04-14 at 11.00.44 (1).jpeg
+2026-04-15 01:34:41,692 | [INFO] | build_db.py:13 | [Worker] Extracting: WhatsApp Image 2026-04-14 at 11.00.44.jpeg
+2026-04-15 01:34:41,692 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\result.jpeg ---
+2026-04-15 01:34:41,692 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\WhatsApp Image 2026-04-14 at 11.00.44 (1).jpeg ---
+2026-04-15 01:34:41,692 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\WhatsApp Image 2026-04-14 at 11.00.44.jpeg ---
+2026-04-15 01:34:57,102 | [ERROR] | build_db.py:20 | [Worker] Failed to process student_documents\WhatsApp Image 2026-04-14 at 11.00.44.jpeg. Reason: ExtractedData.__init__() missing 1 required positional argument: 'sub_classification'
+Traceback (most recent call last):
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\build_db.py", line 14, in extract_single_file
+    extracted_data = pipeline.process_file(file_path, doc_id,frontend_profile=frontend_profile, save_to_db=False)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\pipeline.py", line 100, in process_file
+    extracted_data = self.extractor.process(processed_doc)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\extractor.py", line 87, in process
+    return ExtractedData(
+           ^^^^^^^^^^^^^^
+TypeError: ExtractedData.__init__() missing 1 required positional argument: 'sub_classification'
+2026-04-15 01:35:03,930 | [ERROR] | build_db.py:20 | [Worker] Failed to process student_documents\WhatsApp Image 2026-04-14 at 11.00.44 (1).jpeg. Reason: ExtractedData.__init__() missing 1 required positional argument: 'sub_classification'
+Traceback (most recent call last):
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\build_db.py", line 14, in extract_single_file
+    extracted_data = pipeline.process_file(file_path, doc_id,frontend_profile=frontend_profile, save_to_db=False)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\pipeline.py", line 100, in process_file
+    extracted_data = self.extractor.process(processed_doc)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\extractor.py", line 87, in process
+    return ExtractedData(
+           ^^^^^^^^^^^^^^
+TypeError: ExtractedData.__init__() missing 1 required positional argument: 'sub_classification'
+2026-04-15 01:35:07,443 | [ERROR] | build_db.py:20 | [Worker] Failed to process student_documents\result.jpeg. Reason: ExtractedData.__init__() missing 1 required positional argument: 'sub_classification'
+Traceback (most recent call last):
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\build_db.py", line 14, in extract_single_file
+    extracted_data = pipeline.process_file(file_path, doc_id,frontend_profile=frontend_profile, save_to_db=False)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\pipeline.py", line 100, in process_file
+    extracted_data = self.extractor.process(processed_doc)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\extractor.py", line 87, in process
+    return ExtractedData(
+           ^^^^^^^^^^^^^^
+TypeError: ExtractedData.__init__() missing 1 required positional argument: 'sub_classification'
+2026-04-15 01:35:09,580 | [ERROR] | build_db.py:20 | [Worker] Failed to process student_documents\document pdf.pdf. Reason: ExtractedData.__init__() missing 1 required positional argument: 'sub_classification'
+Traceback (most recent call last):
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\build_db.py", line 14, in extract_single_file
+    extracted_data = pipeline.process_file(file_path, doc_id,frontend_profile=frontend_profile, save_to_db=False)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\pipeline.py", line 100, in process_file
+    extracted_data = self.extractor.process(processed_doc)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\extractor.py", line 87, in process
+    return ExtractedData(
+           ^^^^^^^^^^^^^^
+TypeError: ExtractedData.__init__() missing 1 required positional argument: 'sub_classification'

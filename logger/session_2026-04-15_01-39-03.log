@@ -1,0 +1,53 @@
+2026-04-15 01:39:03,600 | [INFO] | pipeline.py:24 | Initializing Pipeline components...
+2026-04-15 01:39:04,125 | [INFO] | build_db.py:13 | [Worker] Extracting: document pdf.pdf
+2026-04-15 01:39:04,125 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\document pdf.pdf ---
+2026-04-15 01:39:04,125 | [INFO] | build_db.py:13 | [Worker] Extracting: mergesort.c
+2026-04-15 01:39:04,126 | [INFO] | build_db.py:13 | [Worker] Extracting: mergesort.exe
+2026-04-15 01:39:04,126 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\mergesort.c ---
+2026-04-15 01:39:04,126 | [INFO] | build_db.py:13 | [Worker] Extracting: quick_test.py
+2026-04-15 01:39:04,127 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\mergesort.exe ---
+2026-04-15 01:39:04,127 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\quick_test.py ---
+2026-04-15 01:39:04,129 | [ERROR] | build_db.py:20 | [Worker] Failed to process student_documents\mergesort.exe. Reason: Unsupported file type: .exe
+Traceback (most recent call last):
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\build_db.py", line 14, in extract_single_file
+    extracted_data = pipeline.process_file(file_path, doc_id,frontend_profile=frontend_profile, save_to_db=False)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\pipeline.py", line 97, in process_file
+    processed_doc = self.ingestor.load(file_path)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\ingestion.py", line 16, in load
+    raise ValueError(f"Unsupported file type: {ext}")
+ValueError: Unsupported file type: .exe
+2026-04-15 01:39:04,130 | [INFO] | build_db.py:13 | [Worker] Extracting: result.jpeg
+2026-04-15 01:39:04,131 | [INFO] | build_db.py:13 | [Worker] Extracting: WhatsApp Image 2026-04-14 at 11.00.44 (1).jpeg
+2026-04-15 01:39:04,131 | [INFO] | build_db.py:13 | [Worker] Extracting: WhatsApp Image 2026-04-14 at 11.00.44.jpeg
+2026-04-15 01:39:04,132 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\result.jpeg ---
+2026-04-15 01:39:04,132 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\WhatsApp Image 2026-04-14 at 11.00.44 (1).jpeg ---
+2026-04-15 01:39:04,132 | [INFO] | pipeline.py:90 | --- STARTING PIPELINE FOR: student_documents\WhatsApp Image 2026-04-14 at 11.00.44.jpeg ---
+2026-04-15 01:39:06,058 | [ERROR] | build_db.py:20 | [Worker] Failed to process student_documents\WhatsApp Image 2026-04-14 at 11.00.44.jpeg. Reason: (PreconditionNotMet) Tensor holds no memory. Call Tensor::mutable_data firstly.
+  [Hint: holder_ should not be null.] (at ..\paddle\phi\core\dense_tensor_impl.cc:44)
+Traceback (most recent call last):
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\build_db.py", line 14, in extract_single_file
+    extracted_data = pipeline.process_file(file_path, doc_id,frontend_profile=frontend_profile, save_to_db=False)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\pipeline.py", line 100, in process_file
+    extracted_data = self.extractor.process(processed_doc)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\extractor.py", line 42, in process
+    page_ocr = extract_text_with_filtering(image_path, confidence_threshold=0.3)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\OCR-Module\ocr_engine.py", line 67, in extract_text_with_filtering
+    result = ocr.ocr(image_path, cls=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\paddle_env\Lib\site-packages\paddleocr\paddleocr.py", line 668, in ocr
+    dt_boxes, rec_res, _ = self.__call__(img, cls)
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\paddle_env\Lib\site-packages\paddleocr\tools\infer\predict_system.py", line 99, in __call__
+    img_crop_list, angle_list, elapse = self.text_classifier(
+                                        ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Heavenly\Desktop\Projects\python\AI-training-hackathon\paddle_env\Lib\site-packages\paddleocr\tools\infer\predict_cls.py", line 112, in __call__
+    prob_out = self.output_tensors[0].copy_to_cpu()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: (PreconditionNotMet) Tensor holds no memory. Call Tensor::mutable_data firstly.
+  [Hint: holder_ should not be null.] (at ..\paddle\phi\core\dense_tensor_impl.cc:44)
+
